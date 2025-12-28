@@ -1,0 +1,15 @@
+[package]
+name = "wasm"
+version = "0.1.0"
+edition = "2021"
+description = "WebAssembly bindings for arithmetic evaluator"
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ast = { workspace = true }
+parse = { workspace = true }
+eval = { workspace = true }
+wasm-bindgen = { workspace = true }

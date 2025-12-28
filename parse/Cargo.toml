@@ -1,0 +1,9 @@
+[package]
+name = "parse"
+version = "0.1.0"
+edition = "2021"
+description = "Parser for arithmetic expressions"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+ast = { workspace = true }

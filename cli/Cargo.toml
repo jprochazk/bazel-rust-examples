@@ -1,0 +1,14 @@
+[package]
+name = "cli"
+version = "0.1.0"
+edition = "2021"
+description = "CLI for arithmetic expression evaluator"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "arithmetic"
+path = "src/main.rs"
+
+[dependencies]
+parse = { workspace = true }
+eval = { workspace = true }

@@ -1,0 +1,15 @@
+[project]
+name = "arithmetic"
+version = "0.1.0"
+requires-python = ">=3.8"
+dependencies = []
+
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[tool.maturin]
+module-name = "arithmetic"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
