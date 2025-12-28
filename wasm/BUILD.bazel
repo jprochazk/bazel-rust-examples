@@ -1,0 +1,30 @@
+load("@rules_rust//rust:defs.bzl", "rust_shared_library")
+load("@rules_rust_wasm_bindgen//:defs.bzl", "rust_wasm_bindgen")
+load("@aspect_rules_js//js:defs.bzl", "js_test")
+
+rust_shared_library(
+    name = "wasm_lib",
+    srcs = ["src/lib.rs"],
+    crate_name = "wasm",
+    edition = "2024",
+    deps = [
+        "//ast",
+        "//parse",
+        "//eval",
+        "@crates//:wasm-bindgen",
+    ],
+)
+
+rust_wasm_bindgen(
+    name = "wasm",
+    wasm_file = ":wasm_lib",
+    target = "nodejs",
+)
+
+js_test(
+    name = "wasm_node_test",
+    entry_point = "test.mjs",
+    node_options = ["--test"],
+    data = [":wasm"],
+)
+

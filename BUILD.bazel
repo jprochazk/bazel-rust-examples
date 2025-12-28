@@ -1,0 +1,62 @@
+# Root BUILD file for arithmetic evaluator workspace
+
+# Export requirements.txt for rules_python
+exports_files(["requirements.txt"])
+
+# Convenience aliases for top-level targets
+alias(
+    name = "ast",
+    actual = "//ast:ast",
+)
+
+alias(
+    name = "parse",
+    actual = "//parse:parse",
+)
+
+alias(
+    name = "print",
+    actual = "//print:print",
+)
+
+alias(
+    name = "eval",
+    actual = "//eval:eval",
+)
+
+alias(
+    name = "cli",
+    actual = "//cli:arithmetic",
+)
+
+# Test suite for all Rust unit tests
+test_suite(
+    name = "rust_tests",
+    tests = [
+        "//eval:eval_test",
+        "//parse:parse_test",
+        "//print:print_test",
+    ],
+)
+
+# Test suite for all tests (excluding WASM which is manual)
+test_suite(
+    name = "all_tests",
+    tests = [
+        ":rust_tests",
+        "//c-bindings:c_bindings_test",
+        "//pyo3-bindings:pyo3_test",
+    ],
+)
+
+# Build all targets
+filegroup(
+    name = "all_builds",
+    srcs = [
+        "//c-bindings:c_bindings_shared",
+        "//c-bindings:c_bindings_static",
+        "//cli:arithmetic",
+        "//pyo3-bindings:arithmetic",
+    ],
+)
+

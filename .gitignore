@@ -2,6 +2,7 @@ target/
 Cargo.lock
 
 wasm/pkg/
+wasm/node_modules/
 
 .venv/
 __pycache__/
@@ -25,3 +26,8 @@ c-bindings/test_arithmetic
 .idea/
 .vscode/
 *.iml
+
+# Bazel
+/bazel-*
+.bazel-cache/
+
