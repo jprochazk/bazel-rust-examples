@@ -1,0 +1,15 @@
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+
+rust_library(
+    name = "print",
+    srcs = ["src/lib.rs"],
+    edition = "2024",
+    visibility = ["//visibility:public"],
+    deps = ["//ast"],
+)
+
+rust_test(
+    name = "print_test",
+    crate = ":print",
+    edition = "2024",
+)

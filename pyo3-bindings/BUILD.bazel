@@ -1,0 +1,29 @@
+load("@rules_rust_pyo3//:defs.bzl", "pyo3_extension")
+load("@rules_python//python:defs.bzl", "py_test")
+load("@rules_uv//uv:pip.bzl", "pip_compile")
+
+pyo3_extension(
+    name = "arithmetic",
+    srcs = ["src/lib.rs"],
+    edition = "2024",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//ast",
+        "//eval",
+        "//parse",
+    ],
+)
+
+pip_compile(
+    name = "generate_requirements_txt",
+    requirements_in = ":pyproject.toml",
+    requirements_txt = ":requirements.txt",
+)
+
+py_test(
+    name = "pyo3_test",
+    srcs = ["test_arithmetic.py"],
+    data = [":arithmetic"],
+    main = "test_arithmetic.py",
+    deps = ["@uv_deps//pytest"],
+)

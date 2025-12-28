@@ -1,0 +1,35 @@
+load("@rules_rust//rust:defs.bzl", "rust_shared_library", "rust_static_library")
+
+rust_shared_library(
+    name = "c_bindings_shared",
+    srcs = ["src/lib.rs"],
+    edition = "2024",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//ast",
+        "//eval",
+        "//parse",
+    ],
+)
+
+rust_static_library(
+    name = "c_bindings_static",
+    srcs = ["src/lib.rs"],
+    edition = "2024",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//ast",
+        "//eval",
+        "//parse",
+    ],
+)
+
+cc_test(
+    name = "c_bindings_test",
+    srcs = [
+        "test_arithmetic.c",
+        "arithmetic.h",
+    ],
+    copts = ["-Ic-bindings"],
+    deps = [":c_bindings_shared"],
+)

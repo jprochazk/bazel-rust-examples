@@ -1,0 +1,7 @@
+{
+  "name": "arithmetic",
+  "version": "0.0.0",
+  "main": "index.js",
+  "exports": { ".": "./index.js" },
+  "packageManager": "pnpm@10.17.0"
+}
